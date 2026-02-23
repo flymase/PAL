@@ -1,0 +1,69 @@
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --text: #172b4d;
+  --accent: #0052cc;
+  --shadow: 0 8px 24px rgba(9, 30, 66, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top right, #e9f2ff, var(--bg));
+  color: var(--text);
+}
+
+.app-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+}
+
+.sidebar {
+  background: #0b1f3a;
+  color: #fff;
+  padding: 1.5rem;
+}
+
+.sidebar nav a {
+  color: #d9e4ff;
+  text-decoration: none;
+}
+
+.main-content {
+  padding: 2rem;
+}
+
+.shell-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.card {
+  margin-top: 1.25rem;
+  background: var(--surface);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  max-width: 360px;
+}
+
+.metric {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+  color: var(--accent);
+}
+
+@media (max-width: 920px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    padding: 1rem;
+  }
+}

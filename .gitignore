@@ -1,0 +1,22 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Rider/VS Code
+.idea/
+.vscode/
+
+## Logs
+*.log
+logs/
+
+## OS
+.DS_Store
+
+## Test results
+TestResults/
+coverage/

@@ -1,0 +1,14 @@
+@model PAL.Application.Features.Dashboard.DashboardSummaryDto
+
+<section class="shell">
+    <header class="shell-header">
+        <h1>Material Dashboard Shell</h1>
+        <p>Milestone 1 foundation is wired with MVC, Dapper, SQL Server, and migrations.</p>
+    </header>
+
+    <article class="card">
+        <h2>Users</h2>
+        <p class="metric">@Model.TotalUsers</p>
+        <small>Snapshot UTC: @Model.GeneratedAtUtc.ToString("u")</small>
+    </article>
+</section>
