@@ -25,6 +25,7 @@ Last updated: February 23, 2026
   - Dependency injection entry point in `src/PAL.Application/DependencyInjection.cs`.
 - `PAL.Infrastructure`
   - Dapper repository implementation.
+  - No-op repository fallback when DB is disabled.
   - SQL connection factory.
   - FluentMigrator migrations and runner registration.
   - Dependency injection entry point in `src/PAL.Infrastructure/DependencyInjection.cs`.
@@ -39,9 +40,10 @@ Last updated: February 23, 2026
 - MVC app startup and routing.
 - Basic dashboard page (`Home/Index`) with summary DTO.
 - Dapper repository (`DashboardReadRepository`) with SQL count query.
+- No-op dashboard repository for non-DB execution paths.
 - SQL Server connection factory abstraction.
 - Initial migration (`Initial001CreateUsersTable`) for `dbo.Users`.
-- Automatic migration execution on application startup.
+- Startup migrations behind a feature flag (`Features:RunMigrations`).
 - Serilog console logging.
 - Test project scaffolds with placeholder smoke tests.
 
@@ -49,6 +51,9 @@ Last updated: February 23, 2026
 
 - Primary app config: `src/PAL.Web/appsettings.json`
 - Connection string key: `ConnectionStrings:DefaultConnection`
+- Feature flags:
+  - `Features:UseDatabase` (default `false`)
+  - `Features:RunMigrations` (default `false`)
 - Default development DB name in scaffold: `PALDb`
 - Logging configured via `Serilog` section in appsettings.
 - Target framework across all projects: `net10.0` (.NET 10).

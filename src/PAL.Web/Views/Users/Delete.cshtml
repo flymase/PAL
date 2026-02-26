@@ -1,0 +1,19 @@
+@model PAL.Web.Models.Users.UserDetailsViewModel
+
+<section class="page-header">
+    <div>
+        <h1>Delete User</h1>
+        <p>Confirm permanent removal.</p>
+    </div>
+</section>
+
+<section class="card card-wide">
+    <p>Are you sure you want to delete <strong>@Model.FirstName @Model.LastName</strong>?</p>
+    <p>Email: @Model.Email</p>
+
+    <form method="post" class="form-actions">
+        @Html.AntiForgeryToken()
+        <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+</section>

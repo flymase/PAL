@@ -1,0 +1,29 @@
+@model PAL.Web.Models.Users.UserDetailsViewModel
+
+<section class="page-header">
+    <div>
+        <h1>User Details</h1>
+        <p>Inspect a single user record.</p>
+    </div>
+</section>
+
+<section class="card card-wide">
+    <dl class="details-grid">
+        <dt>First Name</dt>
+        <dd>@Model.FirstName</dd>
+
+        <dt>Last Name</dt>
+        <dd>@Model.LastName</dd>
+
+        <dt>Email</dt>
+        <dd>@Model.Email</dd>
+
+        <dt>Created (UTC)</dt>
+        <dd>@Model.CreatedAtUtc.ToString("u")</dd>
+    </dl>
+
+    <div class="form-actions">
+        <a class="btn btn-secondary" asp-action="Index">Back</a>
+        <a class="btn" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+    </div>
+</section>

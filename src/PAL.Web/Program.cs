@@ -14,8 +14,12 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
-using (var scope = app.Services.CreateScope())
+var useDatabase = app.Configuration.GetValue<bool>("Features:UseDatabase");
+var runMigrations = app.Configuration.GetValue<bool>("Features:RunMigrations");
+
+if (useDatabase && runMigrations)
 {
+    using var scope = app.Services.CreateScope();
     var runner = scope.ServiceProvider.GetRequiredService<IMigrationRunner>();
     runner.MigrateUp();
 }

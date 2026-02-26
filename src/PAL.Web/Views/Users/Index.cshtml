@@ -1,0 +1,44 @@
+@model PAL.Web.Models.Users.UsersIndexViewModel
+
+<section class="page-header">
+    <div>
+        <h1>Users</h1>
+        <p>Manage users for Milestone 2 CRUD delivery.</p>
+    </div>
+    <a class="btn" asp-action="Create">Create User</a>
+</section>
+
+<section class="card card-wide">
+    @if (Model.Users.Count == 0)
+    {
+        <p>No users found. Create the first user to get started.</p>
+    }
+    else
+    {
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Created</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model.Users)
+                {
+                    <tr>
+                        <td>@user.FirstName @user.LastName</td>
+                        <td>@user.Email</td>
+                        <td>@user.CreatedAtUtc.ToString("u")</td>
+                        <td class="actions">
+                            <a asp-action="Details" asp-route-id="@user.Id">Details</a>
+                            <a asp-action="Edit" asp-route-id="@user.Id">Edit</a>
+                            <a class="danger-link" asp-action="Delete" asp-route-id="@user.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>

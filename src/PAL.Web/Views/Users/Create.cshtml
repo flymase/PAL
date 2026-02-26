@@ -1,0 +1,12 @@
+@model PAL.Web.Models.Users.UserFormViewModel
+
+<section class="page-header">
+    <div>
+        <h1>Create User</h1>
+        <p>Add a new user record.</p>
+    </div>
+</section>
+
+<section class="card card-wide">
+    <partial name="_UserForm" model="Model" view-data='new ViewDataDictionary(ViewData) { ["SubmitLabel"] = "Create" }' />
+</section>

@@ -7,15 +7,28 @@
     <link rel="stylesheet" href="~/css/site.css" />
 </head>
 <body>
-    <div class="app-layout">
-        <aside class="sidebar">
-            <h2>PAL</h2>
-            <nav>
-                <a asp-controller="Home" asp-action="Index">Dashboard</a>
+    <div class="dx-shell">
+        <header class="dx-topbar">
+            <div class="dx-topbar-left">
+                <span class="dx-brand">PAL</span>
+                <span class="dx-product">Dashboard</span>
+            </div>
+            <div class="dx-topbar-right">
+                <span class="dx-env">MVC</span>
+            </div>
+        </header>
+
+        <aside class="dx-sidebar">
+            <nav class="dx-nav">
+                <a class="dx-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "is-active" : "")" asp-controller="Home" asp-action="Index">Dashboard</a>
+                <a class="dx-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Users" ? "is-active" : "")" asp-controller="Users" asp-action="Index">Users</a>
             </nav>
         </aside>
-        <main class="main-content">
-            @RenderBody()
+
+        <main class="dx-main-content">
+            <div class="dx-main-inner">
+                @RenderBody()
+            </div>
         </main>
     </div>
 </body>

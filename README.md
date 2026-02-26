@@ -15,21 +15,24 @@ This repository contains Milestone 1 scaffolding for a Clean Architecture ASP.NE
 
 - Clean architecture project split and references
 - MVC web host with baseline dashboard shell
-- Dapper-based read repository wiring
+- Dapper-based read repository wiring (toggleable via feature flags)
 - SQL Server connection factory abstraction
-- FluentMigrator migrations configured and auto-run on startup
+- FluentMigrator migrations configured but disabled by default
 - Serilog console logging
 - Test projects scaffolded with xUnit + FluentAssertions
 
 ## Prerequisites
 
 - .NET SDK 10.0+
-- SQL Server instance
+- SQL Server instance (only required when `Features:UseDatabase` is enabled)
 
 ## Run locally
 
-1. Update `src/PAL.Web/appsettings.json` connection string.
-2. Restore and run:
+1. Optional: enable DB features in `src/PAL.Web/appsettings.json`:
+   - `Features:UseDatabase = true`
+   - `Features:RunMigrations = true` (only when you want startup migrations)
+2. Update `src/PAL.Web/appsettings.json` connection string if DB is enabled.
+3. Restore and run:
 
 ```bash
 dotnet restore
